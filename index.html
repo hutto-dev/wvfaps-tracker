@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WVFAPS Tracker</title>
   </head>
@@ -103,12 +103,15 @@
               <th>Name</th>
               <th>Gender</th>
               <th>Age</th>
-              <th>Trunk</th>
+              <th>Weight</th>
+              <th>Height - ft</th>
+              <th>Height- in</th>
               <th>SR - L</th>
               <th>SR- R</th>
-              <th>Push ups</th>
+              <th>Pushup</th>
               <th>Pacer</th>
               <th>Plank</th>
+              <th>Trunk</th>
             </tr>
           </thead>
           <tbody id="rows">
@@ -121,13 +124,15 @@
                 </select>
               </td>
               <td><input type="number" class="student-age" /></td>
-
-              <td><input type="number" class="trunk" /></td>
+              <td><input type="number" class="weight" /></td>
+              <td><input type="number" class="height-ft" /></td>
+              <td><input type="number" class="height-in" /></td>
               <td><input type="number" class="sitReachL" /></td>
               <td><input type="number" class="sitReachR" /></td>
               <td><input type="number" class="pushup" /></td>
               <td><input type="number" class="pacer" /></td>
               <td><input type="number" class="plank" /></td>
+              <td><input type="number" class="trunk" /></td>
             </tr>
             <tr>
               <td><input type="text" class="student-name" /></td>
@@ -138,29 +143,15 @@
                 </select>
               </td>
               <td><input type="number" class="student-age" /></td>
-              <td><input type="number" class="trunk" /></td>
+              <td><input type="number" class="weight" /></td>
+              <td><input type="number" class="height-ft" /></td>
+              <td><input type="number" class="height-in" /></td>
               <td><input type="number" class="sitReachL" /></td>
               <td><input type="number" class="sitReachR" /></td>
               <td><input type="number" class="pushup" /></td>
               <td><input type="number" class="pacer" /></td>
               <td><input type="number" class="plank" /></td>
-            </tr>
-            <tr>
-              <td><input type="text" class="student-name" /></td>
-              <td>
-                <select class="gender">
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                </select>
-              </td>
-              <td><input type="number" class="student-age" /></td>
-
               <td><input type="number" class="trunk" /></td>
-              <td><input type="number" class="sitReachL" /></td>
-              <td><input type="number" class="sitReachR" /></td>
-              <td><input type="number" class="pushup" /></td>
-              <td><input type="number" class="pacer" /></td>
-              <td><input type="number" class="plank" /></td>
             </tr>
           </tbody>
         </table>
