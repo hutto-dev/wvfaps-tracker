@@ -113,21 +113,54 @@ button.addEventListener("click", function () {
     students.push(student);
   });
 
-  // HEALTHY FITNESS ZONES
-  function percentageHFZ() {
+  /////// HEALTHY FITNESS ZONES
+
+  function percentageHFZ(gender, age, exercise) {
+    const matchingStudents = [];
+    const hfzStudents = [];
+
     students.forEach((item) => {
       const studentCategory = standards[item.gender][item.age];
 
-      // BMI
-      const bmi = calculateBMI(item.weight, item.heightFt, item.heightIn);
+      if (item.gender === gender && item.age === age) {
+        matchingStudents.push(item);
 
-      if (bmi >= studentCategory.bmi.min && bmi <= studentCategory.bmi.max) {
-        console.log("student is in HFZ");
+        if (item[exercise] >= studentCategory[exercise].hfz) {
+          hfzStudents.push(item);
+        }
+        /////// BMI
+        const bmi = calculateBMI(item.weight, item.heightFt, item.heightIn);
+
+        if (bmi >= studentCategory.bmi.min && bmi <= studentCategory.bmi.max) {
+          console.log("student is in HFZ");
+        }
       }
     });
+
+    const hfzPercent =
+      matchingStudents.length === 0
+        ? 0
+        : (hfzStudents.length / matchingStudents.length) * 100;
+    console.log(
+      `${gender} | age ${age} | ${exercise} | ${hfzPercent.toFixed(1)}%`,
+    );
   }
 
-  percentageHFZ();
+  const genders = ["Male", "Female"];
+  const ages = [11, 12, 13, 14];
+  const exercises = ["pushup", "pacer", "plank"];
+
+  genders.forEach((gender) => {
+    ages.forEach((age) => {
+      exercises.forEach((exercise) => {
+        percentageHFZ(gender, age, exercise);
+      });
+    });
+  });
+
+  console.log();
+
+  /////// PRESIDENTIAL FITNESS STANDARDS
 
   function sortZones() {
     natList.innerHTML = "";
@@ -136,8 +169,6 @@ button.addEventListener("click", function () {
     students.forEach((item) => {
       const li = document.createElement("li");
       const studentCategory = standards[item.gender][item.age];
-
-      // PRESIDENTAL FITNESS STANDARDS
 
       if (
         item.pushup >= studentCategory.pushup.pres &&
