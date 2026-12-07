@@ -1,0 +1,48 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: Verdana;
+}
+
+.hfz-container {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hfz-male,
+.hfz-female {
+  display: flex;
+  gap: 1rem;
+}
+
+.hfz-card {
+  display: flex;
+  flex-direction: column;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.hfz-grade {
+  text-align: left;
+}
+
+.hfz-data {
+  width: 80%;
+  height: 200px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.hfz-exercise {
+  display: flex;
+}
+
+.hfz-exercise-title {
+  font-size: 0.7rem;
+}
+
+.hfz-exercise-percent {
+  font-size: 0.7rem;
+  color: green;
+  text-align: right;
+}
