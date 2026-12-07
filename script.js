@@ -13,70 +13,78 @@ const standards = {
   Male: {
     11: {
       bmi: { min: 14.9, max: 20.5 },
-      flex: { hfz: 8 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 8 },
+      sitReachR: { hfz: 8 },
       pacer: { hfz: 20, nat: 31, pres: 60 },
       plank: { hfz: 40, nat: 71, pres: 119 },
       pushup: { hfz: 8, nat: 15, pres: 27 },
+      trunk: { hfz: 9 },
     },
     12: {
       bmi: { min: 15.3, max: 21.3 },
-      flex: { hfz: 8 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 8 },
+      sitReachR: { hfz: 8 },
       pacer: { hfz: 23, nat: 37, pres: 65 },
       plank: { hfz: 45, nat: 71, pres: 127 },
       pushup: { hfz: 10, nat: 18, pres: 32 },
+      trunk: { hfz: 9 },
     },
     13: {
       bmi: { min: 15.8, max: 22.2 },
-      flex: { hfz: 8 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 8 },
+      sitReachR: { hfz: 8 },
       pacer: { hfz: 29, nat: 42, pres: 70 },
       plank: { hfz: 50, nat: 83, pres: 134 },
       pushup: { hfz: 12, nat: 24, pres: 39 },
+      trunk: { hfz: 9 },
     },
     14: {
       bmi: { min: 16.4, max: 23.0 },
-      flex: { hfz: 8 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 8 },
+      sitReachR: { hfz: 8 },
       pacer: { hfz: 36, nat: 44, pres: 75 },
       plank: { hfz: 55, nat: 90, pres: 134 },
       pushup: { hfz: 14, nat: 24, pres: 40 },
+      trunk: { hfz: 9 },
     },
   },
 
   Female: {
     11: {
       bmi: { min: 14.7, max: 21.2 },
-      flex: { hfz: 10 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 10 },
+      sitReachR: { hfz: 10 },
       pacer: { hfz: 20, nat: 24, pres: 46 },
       plank: { hfz: 40, nat: 67, pres: 105 },
       pushup: { hfz: 7, nat: 13, pres: 20 },
+      trunk: { hfz: 9 },
     },
     12: {
       bmi: { min: 15.2, max: 22.1 },
-      flex: { hfz: 10 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 10 },
+      sitReachR: { hfz: 10 },
       pacer: { hfz: 23, nat: 26, pres: 49 },
       plank: { hfz: 45, nat: 69, pres: 127 },
       pushup: { hfz: 7, nat: 13, pres: 20 },
+      trunk: { hfz: 9 },
     },
     13: {
       bmi: { min: 15.7, max: 22.9 },
-      flex: { hfz: 10 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 10 },
+      sitReachR: { hfz: 10 },
       pacer: { hfz: 25, nat: 26, pres: 50 },
       plank: { hfz: 45, nat: 69, pres: 127 },
       pushup: { hfz: 7, nat: 13, pres: 21 },
+      trunk: { hfz: 9 },
     },
     14: {
       bmi: { min: 16.2, max: 23.6 },
-      flex: { hfz: 10 },
-      trunk: { hfz: 9 },
+      sitReachL: { hfz: 10 },
+      sitReachR: { hfz: 10 },
       pacer: { hfz: 27, nat: 27, pres: 50 },
       plank: { hfz: 45, nat: 79, pres: 134 },
       pushup: { hfz: 7, nat: 13, pres: 21 },
+      trunk: { hfz: 9 },
     },
   },
 };
@@ -103,11 +111,11 @@ button.addEventListener("click", function () {
       weight: Number(row.querySelector(".weight").value),
       heightFt: Number(row.querySelector(".height-ft").value),
       heightIn: Number(row.querySelector(".height-in").value),
-      srL: Number(row.querySelector(".sitReachL").value),
-      srR: Number(row.querySelector(".sitReachR").value),
-      pushup: Number(row.querySelector(".pushup").value),
+      sitReachL: Number(row.querySelector(".sitReachL").value),
+      sitReachR: Number(row.querySelector(".sitReachR").value),
       pacer: Number(row.querySelector(".pacer").value),
       plank: Number(row.querySelector(".plank").value),
+      pushup: Number(row.querySelector(".pushup").value),
       trunk: Number(row.querySelector(".trunk").value),
     };
     students.push(student);
@@ -121,18 +129,27 @@ button.addEventListener("click", function () {
 
     students.forEach((item) => {
       const studentCategory = standards[item.gender][item.age];
+      const bmi = calculateBMI(item.weight, item.heightFt, item.heightIn);
 
       if (item.gender === gender && item.age === age) {
         matchingStudents.push(item);
 
-        if (item[exercise] >= studentCategory[exercise].hfz) {
+        if (exercise === "sitReach") {
+          if (
+            item.sitReachL >= studentCategory.sitReachL.hfz &&
+            item.sitReachR >= studentCategory.sitReachR.hfz
+          ) {
+            hfzStudents.push(item);
+          }
+        } else if (exercise === "bmi") {
+          if (
+            bmi >= studentCategory.bmi.min &&
+            bmi <= studentCategory.bmi.max
+          ) {
+            hfzStudents.push(item);
+          }
+        } else if (item[exercise] >= studentCategory[exercise].hfz) {
           hfzStudents.push(item);
-        }
-        /////// BMI
-        const bmi = calculateBMI(item.weight, item.heightFt, item.heightIn);
-
-        if (bmi >= studentCategory.bmi.min && bmi <= studentCategory.bmi.max) {
-          console.log("student is in HFZ");
         }
       }
     });
@@ -148,7 +165,7 @@ button.addEventListener("click", function () {
 
   const genders = ["Male", "Female"];
   const ages = [11, 12, 13, 14];
-  const exercises = ["pushup", "pacer", "plank"];
+  const exercises = ["bmi", "sitReach", "pacer", "plank", "pushup", "trunk"];
 
   genders.forEach((gender) => {
     ages.forEach((age) => {
