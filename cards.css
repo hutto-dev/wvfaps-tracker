@@ -10,13 +10,13 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .hfz-male,
 .hfz-female {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .hfz-card {
@@ -30,7 +30,7 @@
 .hfz-grade {
   align-self: flex-start;
   font-size: 0.8rem;
-  padding: 0.3rem 0;
+  padding: 0.3rem 0.5rem;
 }
 
 .hfz-data {
@@ -56,4 +56,66 @@
 .hfz-exercise-percent {
   font-size: 0.7rem;
   color: green;
+}
+
+.gauge {
+  --size: 220px;
+  --thickness: 14px;
+  --track: #e8ecef;
+  --fill: #34d399; /* the green from your screenshot */
+  position: relative;
+  width: var(--size);
+  height: calc(var(--size) / 2);
+  margin: 0 auto;
+}
+/* The actual arch */
+.gauge__arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0; /* top half only */
+  background: conic-gradient(
+    from 180deg,
+    /* start from the left */ var(--fill) 0deg,
+    var(--fill) calc(var(--percent) * 1.8deg),
+    /* 180deg × percent/100 */ var(--track) 0deg
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--thickness)),
+    #000 calc(100% - var(--thickness) + 1px)
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--thickness)),
+    #000 calc(100% - var(--thickness) + 1px)
+  );
+}
+
+/* Content sitting in the middle */
+.gauge__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+.gauge__content .label {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+.gauge__content .value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #111;
+}
+.gauge__content .delta {
+  font-size: 0.85rem;
+  color: #ef4444; /* red for negative */
+  margin-top: 4px;
 }
