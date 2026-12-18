@@ -39,7 +39,7 @@
   padding: 0.8rem;
 }
 
-.hfz-data {
+.arch-container {
   text-align: center;
   width: 100%;
   height: 150px;
@@ -49,11 +49,26 @@
   margin-bottom: 0.5em;
 }
 
+.background-arch {
+  fill: none;
+  stroke-width: 15;
+  stroke: lightgray;
+  stroke-linecap: square;
+}
+
+.percent-arch {
+  fill: none;
+  stroke-width: 15;
+  stroke: teal;
+  stroke-linecap: square;
+}
+
 .hfz-exercise {
   position: relative;
   padding: 0.5rem 0.8rem;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .hfz-exercise:not(:last-child)::after {
