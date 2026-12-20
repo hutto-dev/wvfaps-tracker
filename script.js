@@ -2,12 +2,7 @@ const button = document.getElementById("submit-btn");
 const natList = document.getElementById("natList");
 const presList = document.getElementById("presList");
 
-const maleList11 = document.getElementById("maleList11");
-const maleList12 = document.getElementById("maleList12");
-const maleList13 = document.getElementById("maleList13");
-const femaleList11 = document.getElementById("femaleList11");
-const femaleList12 = document.getElementById("femaleList12");
-const femaleList13 = document.getElementById("femaleList13");
+const testBMI = document.querySelector("[data-percent=bmi-percent]");
 
 const standards = {
   Male: {
@@ -158,9 +153,16 @@ button.addEventListener("click", function () {
       matchingStudents.length === 0
         ? 0
         : (hfzStudents.length / matchingStudents.length) * 100;
+
     console.log(
       `${gender} | age ${age} | ${exercise} | ${hfzPercent.toFixed(1)}%`,
     );
+
+    const htmlPercent = document.querySelector(
+      `[data-indicator='${gender}-${age}-${exercise}']`,
+    );
+
+    htmlPercent.textContent = `${hfzPercent.toFixed(1)}%`;
   }
 
   const genders = ["Male", "Female"];
