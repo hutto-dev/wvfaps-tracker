@@ -2,10 +2,8 @@ const button = document.getElementById("submit-btn");
 const natList = document.getElementById("natList");
 const presList = document.getElementById("presList");
 
-const testBMI = document.querySelector("[data-percent=bmi-percent]");
-
 const standards = {
-  Male: {
+  male: {
     11: {
       bmi: { min: 14.9, max: 20.5 },
       sitReachL: { hfz: 8 },
@@ -44,7 +42,7 @@ const standards = {
     },
   },
 
-  Female: {
+  female: {
     11: {
       bmi: { min: 14.7, max: 21.2 },
       sitReachL: { hfz: 10 },
@@ -158,15 +156,15 @@ button.addEventListener("click", function () {
       `${gender} | age ${age} | ${exercise} | ${hfzPercent.toFixed(1)}%`,
     );
 
-    const htmlPercent = document.querySelector(
-      `[data-indicator='${gender}-${age}-${exercise}']`,
+    const hfzCardPercent = document.querySelector(
+      `[data-indicator="${gender}-${age}-${exercise}"]`,
     );
 
-    htmlPercent.textContent = `${hfzPercent.toFixed(1)}%`;
+    hfzCardPercent.textContent = `${Math.round(hfzPercent)}%`;
   }
 
-  const genders = ["Male", "Female"];
-  const ages = [11, 12, 13, 14];
+  const genders = ["male", "female"];
+  const ages = [11, 12, 13];
   const exercises = ["bmi", "sitReach", "pacer", "plank", "pushup", "trunk"];
 
   genders.forEach((gender) => {
